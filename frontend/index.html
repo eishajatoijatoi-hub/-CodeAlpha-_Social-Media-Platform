@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialApp</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <div class="nav-brand">
+            <i class="fas fa-hashtag"></i>
+            <span>SocialApp</span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="#" onclick="showFeed()" class="active">
+                <i class="fas fa-home"></i>
+                Feed
+            </a>
+
+            <a href="#" onclick="showProfile()">
+                <i class="fas fa-user"></i>
+                Profile
+            </a>
+
+            <a href="#" onclick="showRegister()">
+                <i class="fas fa-user-plus"></i>
+                Register
+            </a>
+
+            <a href="#" onclick="logoutUser()"
+            id="logoutBtn"
+            style="display:none;">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+
+        </div>
+
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+
+    </div>
+</nav>
+
+<div class="container">
+
+<!-- ================= REGISTER ================= -->
+
+<div id="registerSection" class="section active">
+
+    <div class="card">
+
+        <h2>
+            <i class="fas fa-user-plus"></i>
+            Create Your Account
+        </h2>
+
+        <form id="registerForm"
+        onsubmit="registerUser(event)">
+
+            <div class="form-group">
+                <i class="fas fa-user"></i>
+
+                <input
+                type="text"
+                id="regUsername"
+                placeholder="Enter Username"
+                required>
+            </div>
+
+            <div class="form-group">
+
+                <i class="fas fa-envelope"></i>
+
+                <input
+                type="email"
+                id="regEmail"
+                placeholder="Enter Email"
+                required>
+
+            </div>
+
+            <div class="form-group">
+
+                <i class="fas fa-lock"></i>
+
+                <input
+                type="password"
+                id="regPassword"
+                placeholder="Enter Password"
+                minlength="6"
+                required>
+
+            </div>
+
+            <button
+            type="submit"
+            class="btn-primary">
+
+                <i class="fas fa-user-plus"></i>
+
+                Register
+
+            </button>
+
+        </form>
+
+        <p class="form-footer">
+            Already have an account?
+
+            <a href="#"
+            onclick="showLogin()">
+
+                Login
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================= LOGIN ================= -->
+
+<div id="loginSection"
+class="section">
+
+    <div class="card">
+
+        <h2>
+
+            <i class="fas fa-sign-in-alt"></i>
+
+            Welcome Back
+
+        </h2>
+
+        <form id="loginForm"
+        onsubmit="loginUser(event)">
+
+            <div class="form-group">
+
+                <i class="fas fa-envelope"></i>
+
+                <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter Email"
+                required>
+
+            </div>
+
+            <div class="form-group">
+
+                <i class="fas fa-lock"></i>
+
+                <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter Password"
+                required>
+
+            </div>
+
+            <button
+            type="submit"
+            class="btn-primary">
+
+                <i class="fas fa-sign-in-alt"></i>
+
+                Login
+
+            </button>
+
+        </form>
+
+        <p class="form-footer">
+
+            Don't have an account?
+
+            <a href="#"
+            onclick="showRegister()">
+
+                Register
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================= CREATE POST STARTS HERE ================= -->
+
+<!-- ================= CREATE POST ================= -->
+
+<div id="feedSection" class="section">
+
+    <div class="feed-header">
+
+        <h2>
+            <i class="fas fa-home"></i>
+            News Feed
+        </h2>
+
+        <button class="btn-refresh" onclick="loadFeed()">
+            <i class="fas fa-sync-alt"></i>
+        </button>
+
+    </div>
+
+    <!-- Create Post Card -->
+
+    <div class="card create-post-card">
+
+        <div class="create-post-header">
+
+            <div class="user-avatar">
+                <img id="createPostAvatar"
+                src="https://ui-avatars.com/api/?name=User"
+                alt="Profile">
+            </div>
+
+            <h3>Create New Post</h3>
+
+        </div>
+
+        <form id="postForm" onsubmit="createPost(event)">
+
+            <div class="form-group">
+
+                <textarea
+                id="postContent"
+                placeholder="What's on your mind?"
+                maxlength="500"
+                required></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="postImageInput" class="upload-btn">
+
+                    <i class="fas fa-image"></i>
+
+                    Choose Image
+
+                </label>
+
+                <input
+                type="file"
+                id="postImageInput"
+                accept="image/*"
+                hidden>
+
+            </div>
+
+            <div id="imagePreview"
+            style="display:none; margin-bottom:15px;"></div>
+
+            <button
+            type="submit"
+            class="btn-primary">
+
+                <i class="fas fa-paper-plane"></i>
+
+                Add Post
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Feed -->
+
+    <div id="postsContainer">
+
+        <div class="loading">
+
+            <i class="fas fa-spinner fa-spin"></i>
+
+            Loading Posts...
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ================= PROFILE ================= -->
+
+<div id="profileSection" class="section">
+
+    <div class="card profile-card">
+
+        <div class="profile-header">
+
+            <img id="profilePicDisplay"
+                 src="https://ui-avatars.com/api/?name=User"
+                 class="profile-image"
+                 alt="Profile">
+
+            <h2 id="profileUsername">Username</h2>
+
+            <p id="profileEmail">user@email.com</p>
+
+            <p id="profileBio">
+                Welcome to my Social Media Profile 🚀
+            </p>
+
+        </div>
+
+        <div class="profile-stats">
+
+            <div class="stat-box">
+                <h3 id="profileFollowers">0</h3>
+                <span>Followers</span>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="profileFollowing">0</h3>
+                <span>Following</span>
+            </div>
+
+        </div>
+
+        <div class="profile-actions">
+
+            <input
+                type="file"
+                id="profilePicInput"
+                accept="image/*"
+                hidden>
+
+            <button
+                class="btn-secondary"
+                onclick="document.getElementById('profilePicInput').click()">
+
+                <i class="fas fa-camera"></i>
+                Change Photo
+
+            </button>
+
+            <button
+                class="btn-primary"
+                onclick="editProfile()">
+
+                <i class="fas fa-user-edit"></i>
+                Edit Profile
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- Toast Notification -->
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
